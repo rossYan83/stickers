@@ -6,6 +6,7 @@ import StickerList from "./components/StickerList/StickerList";
 import stickers from "./data/stickers.json";
 
 class App extends Component {
+  
   constructor(props) {
     super(props);
     this.state = {
