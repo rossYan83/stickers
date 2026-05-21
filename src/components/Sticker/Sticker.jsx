@@ -1,12 +1,17 @@
+import { Component } from "react";
 import { StickerCard, StickerImg, StickerLabel } from "./Stickers.styles";
 
-function Sticker({ img, label, isActive, onClick }) {
-  return (
-    <StickerCard $active={isActive} onClick={onClick}>
-      <StickerImg src={img} alt={label} />
-      <StickerLabel $active={isActive}>{label}</StickerLabel>
-    </StickerCard>
-  );
+class Sticker extends Component {
+  render() {
+    const { img, label, isActive, onClick } = this.props;
+
+    return (
+      <StickerCard $active={isActive} onClick={onClick}>
+        <StickerImg src={img} alt={label} />
+        {isActive && <StickerLabel>{label}</StickerLabel>}
+      </StickerCard>
+    );
+  }
 }
 
 export default Sticker;

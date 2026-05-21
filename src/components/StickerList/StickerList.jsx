@@ -1,20 +1,26 @@
+import { Component } from "react";
 import Sticker from "../Sticker/Sticker";
-import { Grid } from "./StickerList.styles";
+import { Box } from "./StickerList.styles";
 
-function StickerList({ stickers, selected, onSelect }) {
-  return (
-    <Grid>
-      {stickers.map((s) => (
-        <Sticker
-          key={s.label}
-          img={s.img}
-          label={s.label}
-          isActive={selected === s.label}
-          onClick={() => onSelect(s.label)}
-        />
-      ))}
-    </Grid>
-  );
+class StickerList extends Component {
+  render() {
+    const { stickers, selected, onSelect } = this.props;
+
+    return (
+      <Box as="ul">
+        {stickers.map((s) => (
+          <li key={s.label}>
+            <Sticker
+              img={s.img}
+              label={s.label}
+              isActive={selected === s.label}
+              onClick={() => onSelect(s.label)}
+            />
+          </li>
+        ))}
+      </Box>
+    );
+  }
 }
 
 export default StickerList;
